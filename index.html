@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Romeo // Mahal - Lunar Phase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Project Romeo // Mahal - Lunar Phase 7</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,600&family=Inter:wght@300;400;500&family=Dancing+Script:wght@500;600;700&family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     
     <style>
@@ -30,6 +30,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -66,6 +67,7 @@
             z-index: 0;
             opacity: 0.88;
             animation: moonPulse 8s infinite alternate ease-in-out;
+            pointer-events: none;
         }
 
         @keyframes moonPulse {
@@ -136,6 +138,7 @@
             font-size: 2.4rem;
             margin-bottom: 8px;
             background: linear-gradient(to right, #ffffff, #c084fc, #38bdf8);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -219,6 +222,7 @@
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: var(--bg-dark); z-index: 5000; display: none;
             justify-content: center; align-items: center; text-align: center;
+            padding: 20px;
         }
         
         .intro-text {
@@ -249,6 +253,8 @@
             text-align: left;
             background: rgba(15, 10, 36, 0.85);
             border: 1px solid var(--border-glass);
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-header {
@@ -261,6 +267,7 @@
             font-size: 2.2rem;
             margin-top: 10px;
             background: linear-gradient(to right, #ffffff, #c084fc, #38bdf8);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -300,7 +307,7 @@
             transition: opacity 1.2s ease;
             position: relative;
             z-index: 10;
-            max-width: 960px;
+            max-width: 1400px;
             margin: 0 auto;
         }
 
@@ -325,7 +332,8 @@
             font-style: italic;
             margin-bottom: 2.5rem;
             text-shadow: 0 10px 30px rgba(0,0,0,0.9);
-            background: linear-gradient(to right, #ffffff, #d8b4fe, #7dd3fc);
+            background: linear-gradient(to right, #ffffff, #c084fc, #38bdf8);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -349,6 +357,8 @@
             position: relative;
             overflow: hidden;
             transition: transform 0.3s ease, border-color 0.3s ease;
+            flex: 1;
+            max-width: 110px;
         }
 
         .timer-unit:hover {
@@ -383,7 +393,7 @@
 
         .gift-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 1.5rem;
             margin-top: 4rem;
         }
@@ -405,6 +415,7 @@
             overflow: hidden;
             backdrop-filter: blur(14px);
             box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            width: 100%;
         }
 
         .menu-btn::before {
@@ -450,7 +461,7 @@
 
         .gift-view {
             display: none;
-            max-width: 860px;
+            max-width: 960px;
             margin: 0 auto;
             animation: fadeIn 0.6s ease;
         }
@@ -650,7 +661,7 @@
         <div class="glass-panel login-card" id="login-card">
             <div class="lock-icon-wrapper">✧</div>
             <h2>Project Romeo</h2>
-            <p class="status-text">LUNAR PHASE ACCESS</p>
+            <p class="status-text">LUNAR PHASE 7 ACCESS</p>
             
             <div class="input-group">
                 <input type="password" id="pin" class="pin-input" maxlength="6" placeholder="••••••" inputmode="numeric" onkeyup="handlePinInput(event)">
@@ -669,7 +680,7 @@
     <div id="update-modal" class="modal-overlay">
         <div class="glass-panel modal-card">
             <div class="modal-header">
-                <span class="badge-new">LUNAR UPDATE</span>
+                <span class="badge-new">LUNAR PHASE 7</span>
                 <h2>What's New 🌙</h2>
             </div>
             <ul class="update-list">
@@ -677,32 +688,32 @@
                     <span class="update-icon">✨</span>
                     <div>
                         <strong>Deep Space Galaxy Redesign</strong>
-                        <p>A completely overhauled blue and purple galaxy background with interactive moving stars and subtle nebula dust.</p>
+                        <p>A completely overhauled blue and purple galaxy background with interactive moving stars and subtle nebula dust[cite: 2, 3].</p>
                     </div>
                 </li>
                 <li>
                     <span class="update-icon">💖</span>
                     <div>
-                        <strong>6th Monthsary Letter</strong>
-                        <p>A brand new heartfelt letter to celebrate our 6th milestone together.</p>
+                        <strong>7th Monthsary Letter</strong>
+                        <p>A brand new heartfelt letter to celebrate our 7th milestone together.</p>
                     </div>
                 </li>
                 <li>
                     <span class="update-icon">🎶</span>
                     <div>
                         <strong>Background Music Sync</strong>
-                        <p>Immersive background track that plays as you navigate the archive.</p>
+                        <p>Immersive background track that plays as you navigate the archive[cite: 2, 3].</p>
                     </div>
                 </li>
                 <li>
                     <span class="update-icon">📁</span>
                     <div>
                         <strong>Memory Vault Repository</strong>
-                        <p>Direct secure link to our Google Drive pictures and videos.</p>
+                        <p>Direct secure link to our Google Drive pictures and videos[cite: 2, 3].</p>
                     </div>
                 </li>
             </ul>
-            <button class="btn-glow" onclick="closeUpdateModal()">Explore Phase 6 →</button>
+            <button class="btn-glow" onclick="closeUpdateModal()">Explore Phase 7 →</button>
         </div>
     </div>
 
@@ -710,7 +721,7 @@
         <div id="home-view">
             <div class="header-section">
                 <div class="sync-text" id="live-clock">SYNCING...</div>
-                <h1 class="main-title">Happy 6th Monthsary, Mahal</h1>
+                <h1 class="main-title">Happy 7th Monthsary, Mahal</h1>
                 
                 <div class="timer-container">
                     <div class="timer-unit"><span id="days">0</span><label>DAYS</label></div>
@@ -721,9 +732,14 @@
             </div>
 
             <div class="gift-grid">
-                <button class="menu-btn" onclick="showView('sixth-month-view')">
-                    <span style="font-weight: 600;">✨ 6th Monthsary Letter</span>
+                <button class="menu-btn" onclick="showView('seventh-month-view')">
+                    <span style="font-weight: 600;">✨ 7th Monthsary Letter</span>
                     <span class="badge-new">NEW</span>
+                </button>
+
+                <button class="menu-btn" onclick="showView('sixth-month-view')">
+                    <span>📜 6th Monthsary Archive</span>
+                    <span>→</span>
                 </button>
 
                 <button class="menu-btn" onclick="showView('fifth-month-view')">
@@ -736,7 +752,6 @@
                     <span>→</span>
                 </button>
 
-                <!-- Digital Book Button -->
                 <button class="menu-btn" onclick="showView('digital-book-view')">
                     <span style="font-weight: 600;">📖 Digital Book</span>
                     <span class="badge-new">NEW</span>
@@ -771,6 +786,33 @@
                     <span>🎤 Project: Romeo Log</span>
                     <span>→</span>
                 </button>
+            </div>
+        </div>
+
+        <!-- 7th Monthsary View with Updated Letter & Bouquet Link -->
+        <div id="seventh-month-view" class="gift-view">
+            <button class="back-btn" onclick="goHome()">← Return to Dashboard</button>
+            <div id="seal-wrapper-7" class="seal-wrapper" onclick="openPaper('main-letter-7', 'seal-wrapper-7')">
+                <div class="wax-seal"></div>
+                <p class="seal-hint">Tap the seal to open your 7th Monthsary letter...</p>
+            </div>
+            <div id="main-letter-7" class="paper-letter">
+                <h2 class="letter-greeting">My Dearest Mahal,</h2>
+                <div class="letter-body">Hiiii po mahal kooo happy 7th monthsary sa atin my babyy!!
+Another month na naman po ang nadagdag sa journey natin and I'm so thankful po kasi hanggang ngayon ikaw pa rin ang kasama ko sa journey na ito. Thank you po for staying for loving me for understanding me and for being part of my life. Hindi man po palaging perfect ang lahat at may mga araw man na nahihirapan tayo ang mahalaga po sa akin ay patuloy nating pinipili na intindihin ang isa't isa at alagaan ang relationship natin.
+Mahal gusto ko lang po malaman mo na I'm really sorry po kung ito lang muna ang maibigay ko sa'yo ngayon. Medyo busy lang po talaga ako these past few days and I'm sorry po kung may mga pagkakataon na hindi kita nabibigyan ng sapat na oras at attention na deserve mo. Hindi ko po gustong maramdaman mo na napapabayaan kita or hindi na kita priority. Please don't think po na nabawasan ang pagmamahal ko sa'yo just because naging busy ako. Mahal na mahal pa rin po kita sobra sobra and kahit maraming ginagawa hindi ibig sabihin na nakalimutan na kita or hindi na kita iniisip. I'm still here po mahal and I'm still doing my best for us.
+I know po na hindi sapat ang words lang palagi kaya I want to keep showing you through my actions na seryoso ako sa relationship natin. Gusto ko pong maramdaman mo na you are loved valued appreciated and understood. Ayokong maramdaman mo na kailangan mong magmakaawa para lang makakuha ng attention or assurance from me. You deserve a love that makes you feel safe a love that gives you peace and a love that doesn't make you question your worth. I'm sorry po kung may times na hindi ko naipaparamdam sa'yo nang maayos ang mga bagay na ito. I will keep learning how to love you better not just through sweet messages but also through my patience consistency understanding and effort.
+Mahal ko kapag napapagod ka po please remember na hindi mo kailangang maging strong palagi. You can rest you can tell me what you're feeling and you can be honest with me kahit hindi ka okay. Hindi mo kailangang itago ang lungkot mo sa akin or piliting maging okay kapag mabigat ang nararamdaman mo. I want to be someone you can run to when the world feels too tiring. Gusto kong maging pahinga mo rin hindi dagdag sa pagod mo. If there are days when you feel unlucky unappreciated or as if everything is going wrong please remember na hindi nababawasan ang worth mo dahil lang sa mga bagay na hindi umaayon sa gusto mo. You are precious to me mahal and you deserve kindness patience and genuine love.
+And mahal please don't pressure yourself to be okay all the time. If you need rest rest po. If you need quiet time I will try my best to understand. If you need someone to listen nandito lang po ako. Hindi mo kailangang magmadali sa pagsasabi ng nararamdaman mo and you don't have to pretend just to make me feel better. I want us to be comfortable with each other even on the days when we don't have much to say. I want us to learn how to understand each other without making each other feel pressured. I want our love to be a safe place where we can grow make mistakes learn and become better together.
+Seven months na po tayo mahal kooo and honestly I'm still grateful that I get to call you my wifee. Thank you for the little moments the conversations the laughter the sweetness and even the difficult days that teach us how to understand each other more. I know po na marami pa tayong pagdadaanan and I cannot promise that every day will be easy but I can promise that I will keep trying to be a better partner for you. I want to celebrate more monthsaries with you make more memories with you spend more quality time with you and slowly build the kind of relationship where we both feel loved and secure.
+Hindi man po palaging bongga ang mga kaya kong ibigay ngayon especially kapag busy ako sa responsibilities ko I hope you can feel the sincerity behind my efforts. I may not always have the perfect words or the perfect timing but my love for you is genuine. I want to give you more beautiful memories someday not just through gifts or surprises but through my presence my time my care and the way I treat you every day. You don't have to earn my love by being perfect mahal. You can be yourself with me. You can have bad days make mistakes feel tired and still be someone worth loving.
+I'm sorry po ulit mahal kung medyo busy lang talaga ako ngayon and ito muna ang message na naibibigay ko sa'yo. I hope you understand po but I also understand that you have feelings and needs too. I don't want to use being busy as an excuse to forget the little things that matter to you. I will do my best to make time for you and to let you feel that you're still an important part of my life. Thank you po for being patient with me and thank you for giving me the chance to love you.
+Happy 7th monthsary ulit my asawa ko my pahinga my favorite person and my mahal na mahal na mahal kooo. If ever life gets tiring if things don't go as planned or if there are days when you don't feel like yourself please remember that you don't have to face everything alone. Nandito lang po ako mahal. I will listen understand comfort you and remind you of how precious you are. Hindi kita mamadaliin hindi kita pipilitin and I want to keep learning how to understand you in the ways that make you feel loved.
+I love you so much po mahal kooo. More than what I can explain in this one message and more than what I can show in a single day. Thank you for being you thank you for being part of my life and thank you for these seven beautiful months with you. I hope we continue choosing each other with patience honesty respect and understanding. One step at a time lang po tayo mahal and let's keep growing together. Happy 7th monthsary mybabyy !! Always take care of yourself eat on time drink your water and get enough rest po ha. You deserve to be cared for too. I love youuu so much po mahal kooo today and in all the ordinary days that come after this. Mwaaaaaa</div>
+                <p class="letter-signoff">Nagmamahal nang buong puso,<br>JL</p>
+                <div class="bouquet-action">
+                    <a href="https://digibouquet.vercel.app/bouquet/2c47100a-8de1-42b2-ae8e-a2a2bb262220" target="_blank" class="btn-bouquet">💐 Open 7th Monthsary Bouquet</a>
+                </div>
             </div>
         </div>
 
@@ -924,7 +966,7 @@ Ikaw pa rin yung gusto kong makasama
 
 At ikaw pa rin yung Mahal ko
 
-Happy 6th monthsary Mahal ko I love you so so much po</div>
+Happy 6th monthsary Mahal ko I love you so so much po[cite: 2, 3]</div>
                 <p class="letter-signoff">Nagmamahal nang buong puso,<br>JL</p>
                 <div class="bouquet-action">
                     <a href="https://digibouquet.app/b/bouquet-mtzr9z7v-0a3f8d" target="_blank" class="btn-bouquet">💐 Open 6th Monthsary Bouquet</a>
@@ -956,7 +998,7 @@ Alam ko na pinakita mo sa akin kung paano ka mahalin. Pinaramdam mo sa akin kung
 
 Happy 5th monthsary sa atin, mahal ko. 🥹❤️ Limang buwan pa lang ito, pero sana marami pa tayong buwan, taon, at memories na pagsasaluhan. Sana kahit dumating yung mga araw na mahirap, huwag tayong basta susuko. Hawakan lang natin ang isa’t isa at sabay nating ayusin.
 
-Hindi ko alam kung ano ang mangyayari sa future, pero ang alam ko, gusto kitang makasama habang ginagawa natin yung future na iyon. Mahal na mahal kita, mahal. At kung may isang bagay na gusto kong hindi magbago kahit kailan, yun ay yung pagmama hal ko sa’yo. ❤️</div>
+Hindi ko alam kung ano ang mangyayari sa future, pero ang alam ko, gusto kitang makasama habang ginagawa natin yung future na iyon. Mahal na mahal kita, mahal. At kung may isang bagay na gusto kong hindi magbago kahit kailan, yun ay yung pagmama hal ko sa’yo. ❤️[cite: 2, 3]</div>
                 <p class="letter-signoff">Nagmamahal nang buong puso,<br>JL</p>
                 <div class="bouquet-action">
                     <a href="https://digibouquet.vercel.app/bouquet/9f6d29f3-1b21-4f62-a6c8-6fce580cdc8c" target="_blank" class="btn-bouquet">💐 Open 5th Monthsary Bouquet</a>
@@ -970,7 +1012,7 @@ Hindi ko alam kung ano ang mangyayari sa future, pero ang alam ko, gusto kitang 
                 <h2 style="font-family: 'Playfair Display'; font-size: 2.6rem; margin-bottom: 15px; color: var(--text-main);">📁 Memory Vault</h2>
                 <p style="color: var(--accent); font-family: 'Orbitron'; margin-bottom: 30px; letter-spacing: 3px; font-size: 0.9rem;">SECURE DRIVE REPOSITORY</p>
                 <p style="font-size: 1.15rem; line-height: 1.9; margin-bottom: 40px; color: var(--text-muted); max-width: 650px; margin-left: auto; margin-right: auto;">
-                    A dedicated secure folder storing all our treasured pictures, videos, voice clips, and unforgettable moments captured through time.
+                    A dedicated secure folder storing all our treasured pictures, videos, voice clips, and unforgettable moments captured through time.[cite: 2, 3]
                 </p>
                 <div style="background: rgba(139, 92, 246, 0.1); border: 1px dashed rgba(168, 85, 247, 0.4); padding: 40px 25px; border-radius: 20px;">
                     <a href="https://drive.google.com/drive/folders/1lW-jAXDJUVxLwaSjJ3H8B657pTWDxD1P?usp=sharing" target="_blank" class="btn-bouquet">
@@ -980,20 +1022,18 @@ Hindi ko alam kung ano ang mangyayari sa future, pero ang alam ko, gusto kitang 
             </div>
         </div>
 
-        <!-- Digital Book View with "purple sky book cover.pdf" -->
         <div id="digital-book-view" class="gift-view">
             <button class="back-btn" onclick="goHome()">← Return to Dashboard</button>
             <div class="glass-panel" style="padding: 3rem 2rem; text-align: center;">
                 <h2 style="font-family: 'Playfair Display'; font-size: 2.6rem; margin-bottom: 15px; color: var(--text-main);">📖 Digital Book</h2>
                 <p style="color: var(--accent); font-family: 'Orbitron'; margin-bottom: 25px; letter-spacing: 3px; font-size: 0.9rem;">OUR STORY IN CHAPTERS</p>
                 <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 30px; color: var(--text-muted); max-width: 650px; margin-left: auto; margin-right: auto;">
-                    A digital chronicle of our favorite memories, written page by page. Flip through the chapters below.
+                    A digital chronicle of our favorite memories, written page by page. Flip through the chapters below.[cite: 2, 3]
                 </p>
                 
-                <!-- Embedded PDF Viewer -->
                 <div style="background: rgba(139, 92, 246, 0.05); border: 1px solid rgba(168, 85, 247, 0.3); padding: 15px; border-radius: 20px; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);">
                     <iframe src="purple sky book cover.pdf" width="100%" height="600px" style="border: none; border-radius: 12px; background: #fff;">
-                        This browser does not support PDFs. Please download the PDF to view it: <a href="purple sky book cover.pdf">Download PDF</a>
+                        This browser does not support PDFs. Please download the PDF to view it: <a href="purple sky book cover.pdf">Download PDF</a>[cite: 2, 3]
                     </iframe>
                 </div>
             </div>
@@ -1017,7 +1057,7 @@ Gusto ko lang pong sabihin na sana huwag mo akong pagsawaan. Hayaan mo lang po a
 
 Thank you po kasi ikaw ang naging tahanan ng puso ko. Ikaw ang favorite person ko, ang pahinga ko, at ang taong gusto kong makasama sa lahat ng bagay. Sana marami pa tayong monthsary na sabay nating ipagdiwang hanggang sa maging years na.
 
-Happy 4th monthsary po ulit, mahal ko. Super miss na miss na po kita. Gusto na po kitang mayakap nang mahigpit at hindi na bumitaw. Lagi mong tatandaan na nandito lang po ako, palagi. Mahal na mahal po kita, higit pa sa kaya kong ipaliwanag. Mwahhh.</div>
+Happy 4th monthsary po ulit, mahal ko. Super miss na miss na po kita. Gusto na po kitang mayakap nang mahigpit at hindi na bumitaw. Lagi mong tatandaan na nandito lang po ako, palagi. Mahal na mahal po kita, higit pa sa kaya kong ipaliwanag. Mwahhh.[cite: 2, 3]</div>
                 <p class="letter-signoff">Nagmamahal nang buong puso,<br>JL</p>
                 <div class="bouquet-action">
                     <a href="https://digibouquet.vercel.app/bouquet/50768206-3d81-4042-be0c-9d12b903f61b" target="_blank" class="btn-bouquet">💐 Open 4th Monthsary Bouquet</a>
@@ -1055,7 +1095,7 @@ Happy 3rd Monthsary asawa koooo. 💜🥺
 
 Mahal na mahal po kita. Lagi mong tandaan na may isang taong naniniwala sa iyo, proud sa iyo at handang piliin ka araw araw. Ikaw ang isa sa pinakamagandang nangyari sa buhay ko at sobrang nagpapasalamat ako na ikaw ang kasama ko ngayon.
 
-I love you so much asawa ko. Ngayon, bukas at sa mga susunod pang buwan at taon. Mwahhhh. 💜😘✨</div>
+I love you so much asawa ko. Ngayon, bukas at sa mga susunod pang buwan at taon. Mwahhhh. 💜😘✨[cite: 2, 3]</div>
                 <p class="letter-signoff">Nagmamahal nang buong puso,<br>JL</p>
                 <div class="bouquet-action">
                     <a href="https://digibouquet.vercel.app/bouquet/e30cde7d-ed70-4474-a4a3-3d5a462ada76" target="_blank" class="btn-bouquet">💐 Open 3rd Monthsary Bouquet</a>
@@ -1081,7 +1121,7 @@ At alam ko rin na hindi lang ito ang dahilan kung bakit minsan ay malungkot o ma
 
 Ito ang pinaka sigurado at tapat kong pangako sa’yo: hindi kita iiwan, mahal. Ngayon, bukas, at sa habang panahon. Hahawakan kita nang mahigpit sa bawat mahirap na usapan, sa bawat gabing umiiyak ka, sa bawat araw na pagod ka, at sa bawat sandaling pakiramdam mo ay susuko ka na. Hindi ka lang basta girlfriend para sa akin, ikaw ang kapareha ko, ang matalik kong kaibigan, ang kapayapaan ko, at ang taong gusto kong makasama habang buhay.
 
-Happy 2nd Monthsary, mahal ko. Nandito lang ako, palagi at habang buhay.</div>
+Happy 2nd Monthsary, mahal ko. Nandito lang ako, palagi at habang buhay.[cite: 2, 3]</div>
                 <p class="letter-signoff">Nagmamahal nang buong puso,<br>JL</p>
                 <div class="bouquet-action">
                     <a href="https://digibouquet.net/create-bouquet?b=JTdCJTIyZiUyMiUzQSU1QiUyMm9yY2hpZCUyMiUyQyUyMmNhbWVsbGlhJTIyJTJDJTIyZGFpc3klMjIlMkMlMjJsb3R1cyUyMiUtQyUyMnR1bGlwJTIyJTJDJTIypGVvbnklMjIlMkMlMjJyb3NlJTIyJTJDJTIybGlseSUyMiU1RCUyQyUyMmSelection%202" target="_blank" class="btn-bouquet">💐 Open 2nd Monthsary Bouquet</a>
@@ -1095,7 +1135,7 @@ Happy 2nd Monthsary, mahal ko. Nandito lang ako, palagi at habang buhay.</div>
                 <h2 style="font-family: 'Playfair Display'; font-size: 2.5rem; margin-bottom: 15px;">The First Milestone</h2>
                 <p style="color: var(--accent); font-family: 'Orbitron'; margin-bottom: 30px; letter-spacing: 3px;">April 14, 2026</p>
                 <p style="font-size: 1.2rem; font-style: italic; margin-bottom: 45px; color: var(--text-muted);">
-                    "Salamat sa pagtitiwala sa akin, sa pagbukas ng iyong puso, at sa pagiging ikaw mismo."
+                    "Salamat sa pagtitiwala sa akin, sa pagbukas ng iyong puso, sa pagiging ikaw mismo."[cite: 2, 3]
                 </p>
                 <div style="background: rgba(139, 92, 246, 0.12); border: 1px dashed rgba(168, 85, 247, 0.4); padding: 35px; border-radius: 18px;">
                     <a href="https://digibouquet.vercel.app/bouquet/0382aca8-4b69-486e-b6c6-7f02b69eb11a" target="_blank" class="btn-bouquet">🌸 Open Your 1st Bouquet</a>
@@ -1117,7 +1157,7 @@ And because you’re that special to me, I made something just for you, a websit
 
 I hope this year brings you peace in your heart, clarity in your mind, and warmth in your soul. And in all the uncertainty life brings, I hope you feel one thing clearly, I’m here for you, mahal ko.
 
-Happy Birthday again. You mean more than you think. 🌙💙</div>
+Happy Birthday again. You mean more than you think. 🌙💙[cite: 2, 3]</div>
             </div>
         </div>
 
@@ -1149,7 +1189,7 @@ Happy Birthday again. You mean more than you think. 🌙💙</div>
 
                 <p style="font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--gold); margin-top: 45px; line-height: 1.6;">
                     "Pinipili kita, makasama sa pagtanda.<br>
-                    Araw-araw walang iba, sa piling mo payapa na."
+                    Araw-araw walang iba, sa piling mo payapa na."[cite: 2, 3]
                 </p>
             </div>
         </div>
@@ -1161,17 +1201,17 @@ Happy Birthday again. You mean more than you think. 🌙💙</div>
                 
                 <div class="qa-block">
                     <p class="qa-q">Q: What is the purpose of this project?</p>
-                    <p class="qa-a">To create a digital sanctuary. This isn't just a website; it’s a living archive for someone who made an unexpected but beautiful impact on my life. It exists to hold the things that matter—our songs, our photos, and the words I sometimes find hard to say out loud.</p>
+                    <p class="qa-a">To create a digital sanctuary. This isn't just a website; it’s a living archive for someone who made an unexpected but beautiful impact on my life. It exists to hold the things that matter—our songs, our photos, and the words I sometimes find hard to say out loud.[cite: 2, 3]</p>
                 </div>
 
                 <div class="qa-block">
                     <p class="qa-q">Q: Why did you choose this format?</p>
-                    <p class="qa-a">Memories fade in phone galleries and chat logs. I wanted something intentional. "Project Active: Romeo" is about staying present—constantly building a space that reminds her she is seen and valued every time she logs in.</p>
+                    <p class="qa-a">Memories fade in phone galleries and chat logs. I wanted something intentional. "Project Active: Romeo" is about staying present—constantly building a space that reminds her she is seen and valued every time she logs in.[cite: 2, 3]</p>
                 </div>
 
                 <div class="qa-block">
                     <p class="qa-q">Q: Who is this truly for?</p>
-                    <p class="qa-a" style="font-style: italic;">It is for her. Entirely. Every line of code, every color choice, and every hidden detail was designed with her smile in mind. It’s a reminder that even in a digital world, my intentions for her are real and permanent.</p>
+                    <p class="qa-a" style="font-style: italic;">It is for her. Entirely. Every line of code, every color choice, and every hidden detail was designed with her smile in mind. It’s a reminder that even in a digital world, my intentions for her are real and permanent.[cite: 2, 3]</p>
                 </div>
 
                 <p style="text-align: center; color: var(--accent); font-family: 'Orbitron'; font-size: 0.95rem; margin-top: 3.5rem; letter-spacing: 4px;">
@@ -1183,7 +1223,7 @@ Happy Birthday again. You mean more than you think. 🌙💙</div>
 
     <script>
         const PIN = "031426";
-        const targetDate = new Date("2026-09-14T00:00:00").getTime();
+        const targetDate = new Date("2026-10-14T00:00:00").getTime();
 
         const canvas = document.getElementById('galaxy-canvas');
         const ctx = canvas.getContext('2d');
@@ -1322,7 +1362,7 @@ Happy Birthday again. You mean more than you think. 🌙💙</div>
                     "ALIGNING STARS...",
                     "GATHERING PURPLE MOONLIGHT...",
                     "SYNCING HEARTBEATS...",
-                    "PROJECT ROMEO: LUNAR PHASE ACTIVE"
+                    "PROJECT ROMEO: LUNAR PHASE 7 ACTIVE"
                 ];
                 
                 let i = 0;
@@ -1377,8 +1417,8 @@ Happy Birthday again. You mean more than you think. 🌙💙</div>
             document.querySelectorAll('.gift-view').forEach(v => v.style.display = 'none');
             document.getElementById('home-view').style.display = 'block';
             
-            const letters = ['main-letter-6', 'main-letter-5', 'main-letter-4', 'main-letter-3', 'main-letter-2'];
-            const seals = ['seal-wrapper-6', 'seal-wrapper-5', 'seal-wrapper-4', 'seal-wrapper-3', 'seal-wrapper-2'];
+            const letters = ['main-letter-7', 'main-letter-6', 'main-letter-5', 'main-letter-4', 'main-letter-3', 'main-letter-2'];
+            const seals = ['seal-wrapper-7', 'seal-wrapper-6', 'seal-wrapper-5', 'seal-wrapper-4', 'seal-wrapper-3', 'seal-wrapper-2'];
             
             letters.forEach(id => {
                 if(document.getElementById(id)) document.getElementById(id).style.display = 'none';
