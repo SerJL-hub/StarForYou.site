@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Project Romeo // Mahal - Lunar Phase 7</title>
+    <title>Project Romeo // Mahal - Lunar Phase 8</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,600&family=Inter:wght@300;400;500&family=Dancing+Script:wght@500;600;700&family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     
     <style>
@@ -24,6 +24,9 @@
             --parchment: #faf5ff;
             --crimson: #3b0764;
             --error-red: #f43f5e;
+            --phase8: #f0abfc;
+            --phase8-glow: rgba(240, 171, 252, 0.45);
+            --phase8-warm: #fde68a;
         }
 
         * {
@@ -35,11 +38,24 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--bg-dark);
+            background-color: #03000f;
+            background-image:
+                radial-gradient(ellipse at 50% 46%, rgba(76, 29, 149, 0.38) 0%, rgba(30, 10, 60, 0.22) 36%, rgba(3, 0, 15, 0) 72%),
+                radial-gradient(ellipse at 12% 88%, rgba(14, 116, 144, 0.20), transparent 58%),
+                radial-gradient(ellipse at 88% 12%, rgba(168, 85, 247, 0.20), transparent 58%);
             color: var(--text-main);
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: radial-gradient(ellipse at 50% 48%, transparent 34%, rgba(2, 0, 12, 0.55) 100%);
         }
 
         #galaxy-canvas {
@@ -50,6 +66,7 @@
             height: 100vh;
             z-index: -1;
             pointer-events: none;
+            filter: saturate(1.18) contrast(1.05);
         }
 
         .moon-container {
@@ -63,6 +80,7 @@
             box-shadow: 
                 0 0 50px 15px rgba(168, 85, 247, 0.4),
                 0 0 100px 35px rgba(56, 189, 248, 0.25),
+                0 0 70px 22px rgba(240, 171, 252, 0.22),
                 inset -20px -20px 40px rgba(15, 10, 36, 0.8);
             z-index: 0;
             opacity: 0.88;
@@ -71,8 +89,8 @@
         }
 
         @keyframes moonPulse {
-            0% { box-shadow: 0 0 50px 15px rgba(168, 85, 247, 0.4), 0 0 100px 35px rgba(56, 189, 248, 0.25); }
-            100% { box-shadow: 0 0 70px 25px rgba(168, 85, 247, 0.6), 0 0 130px 50px rgba(56, 189, 248, 0.4); }
+            0% { box-shadow: 0 0 50px 15px rgba(168, 85, 247, 0.4), 0 0 100px 35px rgba(56, 189, 248, 0.25), 0 0 60px 18px rgba(240, 171, 252, 0.2); }
+            100% { box-shadow: 0 0 70px 25px rgba(168, 85, 247, 0.6), 0 0 130px 50px rgba(56, 189, 248, 0.4), 0 0 90px 28px rgba(240, 171, 252, 0.35); }
         }
 
         .glass-panel {
@@ -83,6 +101,11 @@
             border-radius: 24px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.15);
             transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(240, 171, 252, 0.45);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 0 30px var(--phase8-glow);
         }
 
         #landing-page {
@@ -137,7 +160,7 @@
             font-family: 'Playfair Display', serif;
             font-size: 2.4rem;
             margin-bottom: 8px;
-            background: linear-gradient(to right, #ffffff, #c084fc, #38bdf8);
+            background: linear-gradient(to right, #ffffff, var(--phase8), #c084fc, #38bdf8);
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -266,7 +289,7 @@
             font-family: 'Playfair Display', serif;
             font-size: 2.2rem;
             margin-top: 10px;
-            background: linear-gradient(to right, #ffffff, #c084fc, #38bdf8);
+            background: linear-gradient(to right, #ffffff, var(--phase8), #c084fc, #38bdf8);
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -332,7 +355,7 @@
             font-style: italic;
             margin-bottom: 2.5rem;
             text-shadow: 0 10px 30px rgba(0,0,0,0.9);
-            background: linear-gradient(to right, #ffffff, #c084fc, #38bdf8);
+            background: linear-gradient(to right, #ffffff, var(--phase8), #c084fc, #38bdf8);
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -370,7 +393,7 @@
             content: '';
             position: absolute;
             top: 0; left: 0; width: 100%; height: 2px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            background: linear-gradient(90deg, transparent, var(--phase8), var(--accent), transparent);
         }
 
         .timer-unit span {
@@ -449,14 +472,14 @@
         }
 
         .badge-new {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--phase8));
             color: white;
             padding: 5px 12px;
             border-radius: 20px;
             font-size: 0.7rem;
             font-weight: 600;
             letter-spacing: 1px;
-            box-shadow: 0 0 15px var(--primary-glow);
+            box-shadow: 0 0 18px var(--phase8-glow);
         }
 
         .gift-view {
@@ -523,6 +546,22 @@
             border-color: #8b5cf6;
         }
 
+        .wax-seal.phase8 {
+            background: linear-gradient(135deg, #a21caf, #6b21a8 55%, #3b0764);
+            box-shadow: 0 15px 45px rgba(240, 171, 252, 0.4), inset 0 0 25px rgba(0, 0, 0, 0.9);
+            border-color: #d8b4fe;
+        }
+
+        .wax-seal.phase8::after {
+            color: var(--phase8-warm);
+            text-shadow: 0 0 14px rgba(253, 230, 138, 0.5);
+        }
+
+        .seal-wrapper:hover .wax-seal.phase8 {
+            box-shadow: 0 22px 55px rgba(240, 171, 252, 0.55);
+            border-color: var(--phase8);
+        }
+
         .seal-hint {
             font-family: 'Dancing Script', cursive;
             font-size: 1.9rem;
@@ -569,6 +608,32 @@
             text-align: right;
             color: var(--crimson);
             line-height: 1.2;
+        }
+
+        .paper-letter.phase8-letter {
+            background: linear-gradient(160deg, #fdf4ff 0%, #faf5ff 48%, #fffbeb 100%);
+            border-color: rgba(240, 171, 252, 0.55);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 90px rgba(240, 171, 252, 0.28);
+            animation: letterBloom 1.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .paper-letter.phase8-letter .letter-greeting {
+            background: linear-gradient(to right, var(--crimson), #a21caf, #b45309);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .paper-letter.phase8-letter .letter-body {
+            font-size: 1.18rem;
+            line-height: 2;
+            letter-spacing: 0.1px;
+            color: #2e1065;
+        }
+
+        @keyframes letterBloom {
+            0% { opacity: 0; transform: rotateX(-90deg) scale(0.98); }
+            100% { opacity: 1; transform: rotateX(0deg) scale(1); }
         }
 
         .bouquet-action {
@@ -637,6 +702,183 @@
             50% { opacity: 1; text-shadow: 0 0 15px var(--accent); } 
         }
 
+        /* === Tulip bloom popup (built entirely with CSS + JS, no markup changes) === */
+        .tulip-popup {
+            position: fixed;
+            inset: 0;
+            z-index: 8000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 55%, rgba(76, 29, 149, 0.45), rgba(3, 0, 15, 0.88) 72%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            opacity: 0;
+            animation: tulipOverlayIn 0.45s ease forwards;
+        }
+
+        .tulip-popup.closing {
+            animation: tulipOverlayOut 0.5s ease forwards;
+        }
+
+        .tulip-stage {
+            position: relative;
+            width: min(92vw, 390px);
+            height: 330px;
+            animation: tulipStageIn 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
+        }
+
+        .tulip-stage::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 28px;
+            width: 260px;
+            height: 130px;
+            transform: translateX(-50%);
+            background: radial-gradient(ellipse, rgba(240, 171, 252, 0.3), transparent 70%);
+            filter: blur(12px);
+        }
+
+        .tulip {
+            position: absolute;
+            bottom: 26px;
+            left: var(--x);
+            width: 70px;
+            height: 200px;
+            margin-left: -35px;
+            transform-origin: 50% 100%;
+            animation: 
+                tulipRise 0.85s cubic-bezier(0.2, 0.85, 0.3, 1.1) var(--delay) both,
+                tulipSway 3.6s ease-in-out calc(var(--delay) + 0.9s) infinite alternate;
+        }
+
+        .tulip-stem {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 5px;
+            height: 126px;
+            margin-left: -2.5px;
+            border-radius: 6px;
+            background: linear-gradient(180deg, #86efac, #22c55e 55%, #14532d);
+            box-shadow: inset -1px 0 2px rgba(0, 0, 0, 0.3);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            animation: stemGrow 0.75s ease-out calc(var(--delay) + 0.12s) forwards;
+        }
+
+        .tulip-leaf {
+            position: absolute;
+            bottom: 34px;
+            left: 50%;
+            width: 34px;
+            height: 13px;
+            margin-left: -17px;
+            border-radius: 100% 0 100% 0;
+            background: linear-gradient(120deg, #4ade80, #166534);
+            transform: scale(0) rotate(-28deg);
+            transform-origin: left center;
+            animation: leafGrow 0.6s ease-out calc(var(--delay) + 0.35s) forwards;
+        }
+
+        .tulip-leaf.right {
+            bottom: 58px;
+            transform-origin: right center;
+            animation-name: leafGrowRight;
+        }
+
+        .tulip-bloom {
+            position: absolute;
+            bottom: 108px;
+            left: 50%;
+            width: 64px;
+            height: 74px;
+            margin-left: -32px;
+            transform: scale(0) rotate(-8deg);
+            transform-origin: 50% 100%;
+            animation: bloomOpen 0.95s cubic-bezier(0.2, 1.3, 0.35, 1) calc(var(--delay) + 0.5s) forwards;
+            filter: drop-shadow(0 0 14px var(--glow));
+        }
+
+        .tulip-petal {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            width: 30px;
+            height: 62px;
+            margin-left: -15px;
+            border-radius: 48% 48% 42% 42% / 60% 60% 40% 40%;
+            background: linear-gradient(160deg, var(--p-light) 0%, var(--p-mid) 55%, var(--p-dark) 100%);
+            box-shadow: inset 0 -8px 14px rgba(0, 0, 0, 0.16), inset 2px 0 6px rgba(255, 255, 255, 0.35);
+            transform-origin: 50% 100%;
+        }
+
+        .tulip-petal:nth-child(1) { transform: rotate(-38deg) translate(-6px, 2px); z-index: 1; opacity: 0.92; }
+        .tulip-petal:nth-child(2) { transform: rotate(-18deg) translate(-2px, 0); z-index: 2; }
+        .tulip-petal:nth-child(3) { transform: rotate(0deg); z-index: 3; }
+        .tulip-petal:nth-child(4) { transform: rotate(18deg) translate(2px, 0); z-index: 2; }
+        .tulip-petal:nth-child(5) { transform: rotate(38deg) translate(6px, 2px); z-index: 1; opacity: 0.92; }
+
+        .tulip-petal::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            width: 4px;
+            height: 26px;
+            margin-left: -2px;
+            border-radius: 4px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent);
+        }
+
+        .tulip-sparkle {
+            position: absolute;
+            left: var(--sx);
+            bottom: var(--sy);
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 10px 3px rgba(240, 171, 252, 0.8);
+            opacity: 0;
+            animation: sparkleFloat 2.8s ease-in-out var(--sd) infinite;
+        }
+
+        .tulip-caption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -10px;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-decoration: none;
+            cursor: pointer;
+            text-shadow: 0 0 18px rgba(253, 230, 138, 0.5);
+            opacity: 0;
+            animation: captionIn 0.8s ease 1.5s forwards;
+            transition: transform 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .tulip-caption:hover {
+            transform: translateY(-3px);
+            text-shadow: 0 0 26px rgba(253, 230, 138, 0.85);
+        }
+
+        @keyframes tulipOverlayIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes tulipOverlayOut { from { opacity: 1; } to { opacity: 0; } }
+        @keyframes tulipStageIn { from { transform: translateY(40px) scale(0.92); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+        @keyframes tulipRise { from { transform: translateY(60px) scale(0.7); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+        @keyframes stemGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+        @keyframes leafGrow { from { transform: scale(0) rotate(-28deg); } to { transform: scale(1) rotate(-28deg); } }
+        @keyframes leafGrowRight { from { transform: scale(0) rotate(28deg); } to { transform: scale(1) rotate(28deg); } }
+        @keyframes bloomOpen { from { transform: scale(0) rotate(-18deg); } to { transform: scale(1) rotate(0deg); } }
+        @keyframes tulipSway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+        @keyframes sparkleFloat { 0% { opacity: 0; transform: translateY(0) scale(0.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-90px) scale(1.2); } }
+        @keyframes captionIn { from { opacity: 0; } to { opacity: 1; } }
+
         @media (max-width: 768px) {
             .moon-container { width: 120px; height: 120px; top: 4%; right: 5%; }
             .main-title { font-size: 2.4rem; }
@@ -661,7 +903,7 @@
         <div class="glass-panel login-card" id="login-card">
             <div class="lock-icon-wrapper">✧</div>
             <h2>Project Romeo</h2>
-            <p class="status-text">LUNAR PHASE 7 ACCESS</p>
+            <p class="status-text">LUNAR PHASE 8 ACCESS</p>
             
             <div class="input-group">
                 <input type="password" id="pin" class="pin-input" maxlength="6" placeholder="••••••" inputmode="numeric" onkeyup="handlePinInput(event)">
@@ -680,40 +922,40 @@
     <div id="update-modal" class="modal-overlay">
         <div class="glass-panel modal-card">
             <div class="modal-header">
-                <span class="badge-new">LUNAR PHASE 7</span>
+                <span class="badge-new">LUNAR PHASE 8</span>
                 <h2>What's New 🌙</h2>
             </div>
             <ul class="update-list">
                 <li>
                     <span class="update-icon">✨</span>
                     <div>
-                        <strong>Deep Space Galaxy Redesign</strong>
-                        <p>A completely overhauled blue and purple galaxy background with interactive moving stars and subtle nebula dust[cite: 2, 3].</p>
+                        <strong>8th Monthsary Letter</strong>
+                        <p>A brand new chapter of us — my gratitude, my promises, and everything I want you to feel on our eighth month together.</p>
                     </div>
                 </li>
                 <li>
-                    <span class="update-icon">💖</span>
+                    <span class="update-icon">💐</span>
                     <div>
-                        <strong>7th Monthsary Letter</strong>
-                        <p>A brand new heartfelt letter to celebrate our 7th milestone together.</p>
+                        <strong>8th Monthsary Bouquet</strong>
+                        <p>A fresh digital bouquet waiting for you inside the new letter — a little something extra for our eighth month.</p>
                     </div>
                 </li>
                 <li>
-                    <span class="update-icon">🎶</span>
+                    <span class="update-icon">🌙</span>
                     <div>
-                        <strong>Background Music Sync</strong>
-                        <p>Immersive background track that plays as you navigate the archive[cite: 2, 3].</p>
+                        <strong>Lunar Phase 8 Interface</strong>
+                        <p>The access screen, title, dashboard, and countdown are all refreshed for our next milestone.</p>
                     </div>
                 </li>
                 <li>
-                    <span class="update-icon">📁</span>
+                    <span class="update-icon">📜</span>
                     <div>
-                        <strong>Memory Vault Repository</strong>
-                        <p>Direct secure link to our Google Drive pictures and videos[cite: 2, 3].</p>
+                        <strong>Phase 7 Archived</strong>
+                        <p>Your 7th monthsary letter and bouquet are still here — now listed as an archive on the dashboard.</p>
                     </div>
                 </li>
             </ul>
-            <button class="btn-glow" onclick="closeUpdateModal()">Explore Phase 7 →</button>
+            <button class="btn-glow" onclick="closeUpdateModal()">Explore Phase 8 →</button>
         </div>
     </div>
 
@@ -721,7 +963,7 @@
         <div id="home-view">
             <div class="header-section">
                 <div class="sync-text" id="live-clock">SYNCING...</div>
-                <h1 class="main-title">Happy 7th Monthsary, Mahal</h1>
+                <h1 class="main-title">Happy 8th Monthsary, Mahal</h1>
                 
                 <div class="timer-container">
                     <div class="timer-unit"><span id="days">0</span><label>DAYS</label></div>
@@ -732,9 +974,14 @@
             </div>
 
             <div class="gift-grid">
-                <button class="menu-btn" onclick="showView('seventh-month-view')">
-                    <span style="font-weight: 600;">✨ 7th Monthsary Letter</span>
+                <button class="menu-btn" onclick="showView('eighth-month-view')">
+                    <span style="font-weight: 600;">✨ 8th Monthsary Letter</span>
                     <span class="badge-new">NEW</span>
+                </button>
+
+                <button class="menu-btn" onclick="showView('seventh-month-view')">
+                    <span>📜 7th Monthsary Archive</span>
+                    <span>→</span>
                 </button>
 
                 <button class="menu-btn" onclick="showView('sixth-month-view')">
@@ -786,6 +1033,33 @@
                     <span>🎤 Project: Romeo Log</span>
                     <span>→</span>
                 </button>
+            </div>
+        </div>
+
+        <!-- 8th Monthsary View (NEW for Lunar Phase 8) -->
+        <div id="eighth-month-view" class="gift-view">
+            <button class="back-btn" onclick="goHome()">← Return to Dashboard</button>
+            <div id="seal-wrapper-8" class="seal-wrapper" onclick="openPaper('main-letter-8', 'seal-wrapper-8')">
+                <div class="wax-seal phase8"></div>
+                <p class="seal-hint">Tap the seal to open your 8th Monthsary letter...</p>
+            </div>
+            <div id="main-letter-8" class="paper-letter phase8-letter">
+                <h2 class="letter-greeting">My Dearest Mahal,</h2>
+                <div class="letter-body">Happy 8th Monthsary po, mahal ko!  First of all, I'm really sorry po kung medyo late ako ngayon. Please don't think na nakalimutan ko ang special day natin, ha? Hindi po, mahal. You will always be important to me, and our special day will always have a special place in my heart.
+
+I want you to know na kahit may times na hindi perfect ang araw natin, I will always choose you. I hope you never doubt my love for you because you mean so much to me. If ever you feel tired, sad, or overwhelmed, please remember na nandito lang ako palagi para sa'yo. You don't have to face everything alone, mahal. I'll listen to you, comfort you, understand you, and remind you how loved you are.
+
+Thank you for these wonderful 8 months, mahal ko. Thank you for your patience, understanding, efforts, sweetness, and unconditional love. I'm so grateful na ikaw ang kasama ko sa journey na ito. I may not be the perfect partner, but I promise to keep learning, growing, and loving you better every single day.
+
+Please take care of yourself always, okay po? Don't forget to rest, eat on time, and never be too hard on yourself. You deserve all the happiness, peace, and love in this world. And I hope I can continue to be one of the reasons behind your beautiful smile.
+
+Here's to more monthsaries, more memories, more laughter, more adventures, and more years together. Whatever challenges come our way, I hope we continue to hold each other's hands and choose one another.
+
+I love you so much, mahal ko. More than words can explain. I'm not going anywhere just because things get difficult. You're my love, my comfort, my happiness, and the person I want to keep choosing every day. Happy 8th Monthsary po ulit, my baby! Always remember that you are loved, appreciated, cherished, and never taken for granted. Mwaaaaa! I love you endlessly!</div>
+                <p class="letter-signoff">Nagmamahal nang buong puso,<br>JL</p>
+                <div class="bouquet-action">
+                    <a href="https://digibouquet.vercel.app/bouquet/cdf5a2c3-5a06-423b-8fc3-65ddb48c83b3" target="_blank" class="btn-bouquet">💐 Open 8th Monthsary Bouquet</a>
+                </div>
             </div>
         </div>
 
@@ -1215,7 +1489,7 @@ Happy Birthday again. You mean more than you think. 🌙💙[cite: 2, 3]</div>
                 </div>
 
                 <p style="text-align: center; color: var(--accent); font-family: 'Orbitron'; font-size: 0.95rem; margin-top: 3.5rem; letter-spacing: 4px;">
-                    STATUS: LUNAR PHASE ACTIVE
+                    STATUS: LUNAR PHASE 8 ACTIVE
                 </p>
             </div>
         </div>
@@ -1223,21 +1497,99 @@ Happy Birthday again. You mean more than you think. 🌙💙[cite: 2, 3]</div>
 
     <script>
         const PIN = "031426";
-        const targetDate = new Date("2026-10-14T00:00:00").getTime();
+        const targetDate = new Date("2026-11-14T00:00:00").getTime();
 
         const canvas = document.getElementById('galaxy-canvas');
         const ctx = canvas.getContext('2d');
 
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
+        const GALAXY_COLORS = [
+            '#ffffff', '#f3e8ff', '#d8b4fe', '#c084fc', '#a855f7',
+            '#38bdf8', '#93c5fd', '#fde68a', '#f0abfc'
+        ];
 
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-            initStars();
-        });
+        let width, height, dpr;
+        let maxRadius = 600;
+        let galaxyStars = [];
+        let dustStars = [];
+        let shooters = [];
+        let frame = 0;
+        const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+        const spriteCache = {};
 
-        class Star {
+        function resizeCanvas() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            maxRadius = Math.min(Math.max(width, height) * 0.62, 900);
+        }
+
+        function getSprite(color) {
+            if (spriteCache[color]) return spriteCache[color];
+            const s = document.createElement('canvas');
+            s.width = s.height = 32;
+            const c = s.getContext('2d');
+            const g = c.createRadialGradient(16, 16, 0, 16, 16, 16);
+            g.addColorStop(0, '#ffffff');
+            g.addColorStop(0.16, color);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            c.fillStyle = g;
+            c.fillRect(0, 0, 32, 32);
+            spriteCache[color] = s;
+            return s;
+        }
+
+        class GalaxyStar {
+            constructor(arm) {
+                this.arm = arm;
+                this.reset(true);
+            }
+
+            reset(initial) {
+                const t = Math.pow(Math.random(), 1.65);
+                this.ratio = t;
+                this.radius = 14 + t * maxRadius;
+                const arms = 4;
+                const twist = this.radius * 0.0105;
+                const spread = (Math.random() - 0.5) * (0.28 + t * 1.05);
+                this.angle = (this.arm / arms) * Math.PI * 2 + twist + spread;
+                this.angle += initial ? Math.random() * 0.05 : 0;
+                this.size = 0.35 + (1 - t) * 1.5 + Math.random() * 0.45;
+                this.baseAlpha = 0.3 + Math.random() * 0.7;
+                this.twinkle = Math.random() * Math.PI * 2;
+                this.twinkleSpeed = 0.008 + Math.random() * 0.025;
+                this.depth = 0.72 + Math.random() * 0.55;
+                this.orbit = 0.0009 * (1.15 - t) + 0.00012;
+                this.color = GALAXY_COLORS[Math.floor(Math.random() * GALAXY_COLORS.length)];
+            }
+
+            update() {
+                this.angle += this.orbit;
+                this.twinkle += this.twinkleSpeed;
+                if (this.radius > maxRadius + 40) this.reset(false);
+            }
+
+            draw(cx, cy) {
+                const a = this.baseAlpha * (0.62 + 0.38 * Math.sin(this.twinkle));
+                const x = cx + Math.cos(this.angle) * this.radius * this.depth;
+                const y = cy + Math.sin(this.angle) * this.radius * this.depth * 0.46;
+                if (x < -40 || x > width + 40 || y < -40 || y > height + 40) return;
+                const d = this.size * 7;
+                ctx.globalAlpha = Math.max(0, Math.min(1, a));
+                ctx.drawImage(getSprite(this.color), x - d / 2, y - d / 2, d, d);
+                if (this.size > 1.15) {
+                    ctx.globalAlpha = Math.max(0, Math.min(1, a * 0.9));
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(x - 0.5, y - 0.5, 1, 1);
+                }
+            }
+        }
+
+        class DustStar {
             constructor() {
                 this.reset();
             }
@@ -1245,84 +1597,162 @@ Happy Birthday again. You mean more than you think. 🌙💙[cite: 2, 3]</div>
             reset() {
                 this.x = Math.random() * width;
                 this.y = Math.random() * height;
-                this.size = Math.random() * 2 + 0.5;
-                this.baseAlpha = Math.random() * 0.7 + 0.3;
-                this.alpha = this.baseAlpha;
-                this.vx = (Math.random() - 0.5) * 0.3; 
-                this.vy = (Math.random() - 0.5) * 0.3; 
-                this.twinkleSpeed = Math.random() * 0.02 + 0.005;
-                this.twinkleFactor = Math.random() * Math.PI;
-
-                const colors = ['#ffffff', '#a855f7', '#38bdf8', '#c084fc', '#60a5fa'];
-                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.size = Math.random() * 1.2 + 0.25;
+                this.alpha = Math.random() * 0.6 + 0.15;
+                this.speed = Math.random() * 0.12 + 0.02;
+                this.twinkle = Math.random() * Math.PI * 2;
+                this.color = GALAXY_COLORS[Math.floor(Math.random() * GALAXY_COLORS.length)];
             }
 
             update() {
-                this.x += this.vx;
-                this.y += this.vy;
-
-                if (this.x < 0) this.x = width;
-                if (this.x > width) this.x = 0;
-                if (this.y < 0) this.y = height;
-                if (this.y > height) this.y = 0;
-
-                this.twinkleFactor += this.twinkleSpeed;
-                this.alpha = this.baseAlpha + Math.sin(this.twinkleFactor) * 0.3;
-                if (this.alpha < 0.1) this.alpha = 0.1;
-                if (this.alpha > 1) this.alpha = 1;
+                this.y -= this.speed;
+                this.x += Math.sin(this.twinkle) * 0.04;
+                this.twinkle += 0.006;
+                if (this.y < -5) {
+                    this.y = height + 5;
+                    this.x = Math.random() * width;
+                }
             }
 
             draw() {
-                ctx.save();
-                ctx.globalAlpha = this.alpha;
+                const a = this.alpha * (0.55 + 0.45 * Math.sin(this.twinkle));
+                ctx.globalAlpha = Math.max(0, a);
                 ctx.fillStyle = this.color;
+                ctx.fillRect(this.x, this.y, this.size, this.size);
+            }
+        }
+
+        class ShootingStar {
+            constructor() {
+                this.x = Math.random() * width * 0.9 + width * 0.1;
+                this.y = Math.random() * height * 0.45;
+                this.len = 60 + Math.random() * 90;
+                this.speed = 7 + Math.random() * 6;
+                this.life = 1;
+                this.angle = 0.62 + Math.random() * 0.2;
+            }
+
+            update() {
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed;
+                this.life -= 0.012;
+            }
+
+            draw() {
+                if (this.life <= 0) return;
+                const g = ctx.createLinearGradient(
+                    this.x, this.y,
+                    this.x - Math.cos(this.angle) * this.len,
+                    this.y - Math.sin(this.angle) * this.len
+                );
+                g.addColorStop(0, 'rgba(255,255,255,' + this.life + ')');
+                g.addColorStop(0.35, 'rgba(240,171,252,' + (this.life * 0.5) + ')');
+                g.addColorStop(1, 'rgba(240,171,252,0)');
+                ctx.globalAlpha = 1;
+                ctx.strokeStyle = g;
+                ctx.lineWidth = 1.6;
                 ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-                
-                if (this.size > 1.5) {
-                    ctx.shadowBlur = 8;
-                    ctx.shadowColor = this.color;
-                    ctx.fill();
-                }
-                ctx.restore();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(
+                    this.x - Math.cos(this.angle) * this.len,
+                    this.y - Math.sin(this.angle) * this.len
+                );
+                ctx.stroke();
             }
         }
 
-        let stars = [];
         function initStars() {
-            stars = [];
-            const count = Math.floor((width * height) / 3000); 
-            for (let i = 0; i < count; i++) {
-                stars.push(new Star());
+            galaxyStars = [];
+            dustStars = [];
+            const galaxyCount = Math.min(2400, Math.max(700, Math.floor(width * height / 700)));
+            for (let i = 0; i < galaxyCount; i++) {
+                galaxyStars.push(new GalaxyStar(i % 4));
             }
+            const dustCount = Math.min(600, Math.floor(width * height / 3200));
+            for (let i = 0; i < dustCount; i++) dustStars.push(new DustStar());
         }
 
-        function drawNebula() {
-            const g1 = ctx.createRadialGradient(width * 0.2, height * 0.3, 50, width * 0.2, height * 0.3, width * 0.6);
-            g1.addColorStop(0, 'rgba(56, 189, 248, 0.12)');
-            g1.addColorStop(1, 'rgba(3, 0, 20, 0)');
-            ctx.fillStyle = g1;
+        function drawNebula(cx, cy) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+
+            const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxRadius * 0.42);
+            core.addColorStop(0, 'rgba(255,255,255,0.28)');
+            core.addColorStop(0.12, 'rgba(233,213,255,0.20)');
+            core.addColorStop(0.42, 'rgba(168,85,247,0.10)');
+            core.addColorStop(1, 'rgba(168,85,247,0)');
+            ctx.fillStyle = core;
             ctx.fillRect(0, 0, width, height);
 
-            const g2 = ctx.createRadialGradient(width * 0.75, height * 0.7, 50, width * 0.75, height * 0.7, width * 0.5);
-            g2.addColorStop(0, 'rgba(139, 92, 246, 0.15)');
-            g2.addColorStop(1, 'rgba(3, 0, 20, 0)');
-            ctx.fillStyle = g2;
-            ctx.fillRect(0, 0, width, height);
+            const clouds = [
+                { r: 0.55, a: -0.6, c: 'rgba(56,189,248,0.16)' },
+                { r: 0.62, a: 2.1, c: 'rgba(240,171,252,0.15)' },
+                { r: 0.48, a: 3.7, c: 'rgba(139,92,246,0.16)' },
+                { r: 0.72, a: 5.3, c: 'rgba(244,114,182,0.10)' }
+            ];
+            for (const cloud of clouds) {
+                const ang = cloud.a + frame * 0.00035;
+                const x = cx + Math.cos(ang) * maxRadius * cloud.r;
+                const y = cy + Math.sin(ang) * maxRadius * cloud.r * 0.46;
+                const g = ctx.createRadialGradient(x, y, 0, x, y, maxRadius * 0.34);
+                g.addColorStop(0, cloud.c);
+                g.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = g;
+                ctx.fillRect(0, 0, width, height);
+            }
+            ctx.restore();
         }
 
         function animateGalaxy() {
+            frame++;
+            pointer.x += (pointer.tx - pointer.x) * 0.045;
+            pointer.y += (pointer.ty - pointer.y) * 0.045;
+
+            const cx = width * 0.5 + pointer.x * 55;
+            const cy = height * 0.48 + pointer.y * 38;
+
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.globalAlpha = 1;
             ctx.clearRect(0, 0, width, height);
-            drawNebula();
-            
-            for (let star of stars) {
-                star.update();
-                star.draw();
+
+            drawNebula(cx, cy);
+
+            for (const dust of dustStars) {
+                dust.update();
+                dust.draw();
             }
+
+            ctx.globalCompositeOperation = 'lighter';
+            for (const star of galaxyStars) {
+                star.update();
+                star.draw(cx, cy);
+            }
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.globalAlpha = 1;
+
+            if (Math.random() < 0.0035 && shooters.length < 2) shooters.push(new ShootingStar());
+            for (let i = shooters.length - 1; i >= 0; i--) {
+                const s = shooters[i];
+                s.update();
+                s.draw();
+                if (s.life <= 0 || s.x > width + 120 || s.y > height + 120) shooters.splice(i, 1);
+            }
+            ctx.globalAlpha = 1;
+
             requestAnimationFrame(animateGalaxy);
         }
 
+        window.addEventListener('pointermove', (e) => {
+            pointer.tx = (e.clientX / width - 0.5) * 2;
+            pointer.ty = (e.clientY / height - 0.5) * 2;
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initStars();
+        });
+
+        resizeCanvas();
         initStars();
         animateGalaxy();
 
@@ -1362,7 +1792,7 @@ Happy Birthday again. You mean more than you think. 🌙💙[cite: 2, 3]</div>
                     "ALIGNING STARS...",
                     "GATHERING PURPLE MOONLIGHT...",
                     "SYNCING HEARTBEATS...",
-                    "PROJECT ROMEO: LUNAR PHASE 7 ACTIVE"
+                    "PROJECT ROMEO: LUNAR PHASE 8 ACTIVE"
                 ];
                 
                 let i = 0;
@@ -1417,8 +1847,8 @@ Happy Birthday again. You mean more than you think. 🌙💙[cite: 2, 3]</div>
             document.querySelectorAll('.gift-view').forEach(v => v.style.display = 'none');
             document.getElementById('home-view').style.display = 'block';
             
-            const letters = ['main-letter-7', 'main-letter-6', 'main-letter-5', 'main-letter-4', 'main-letter-3', 'main-letter-2'];
-            const seals = ['seal-wrapper-7', 'seal-wrapper-6', 'seal-wrapper-5', 'seal-wrapper-4', 'seal-wrapper-3', 'seal-wrapper-2'];
+            const letters = ['main-letter-8', 'main-letter-7', 'main-letter-6', 'main-letter-5', 'main-letter-4', 'main-letter-3', 'main-letter-2'];
+            const seals = ['seal-wrapper-8', 'seal-wrapper-7', 'seal-wrapper-6', 'seal-wrapper-5', 'seal-wrapper-4', 'seal-wrapper-3', 'seal-wrapper-2'];
             
             letters.forEach(id => {
                 if(document.getElementById(id)) document.getElementById(id).style.display = 'none';
@@ -1430,9 +1860,95 @@ Happy Birthday again. You mean more than you think. 🌙💙[cite: 2, 3]</div>
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        const TULIP_POPUP_LETTERS = ['main-letter-8'];
+
+        function showTulipBouquet(letterId) {
+            if (!TULIP_POPUP_LETTERS.includes(letterId)) return;
+            if (document.getElementById('tulip-popup')) return;
+
+            const popup = document.createElement('div');
+            popup.id = 'tulip-popup';
+            popup.className = 'tulip-popup';
+
+            const stage = document.createElement('div');
+            stage.className = 'tulip-stage';
+
+            const palettes = [
+                { light: '#f3e8ff', mid: '#a855f7', dark: '#6b21a8', glow: 'rgba(168, 85, 247, 0.65)' },
+                { light: '#fce7f3', mid: '#ec4899', dark: '#9d174d', glow: 'rgba(236, 72, 153, 0.6)' },
+                { light: '#ede9fe', mid: '#8b5cf6', dark: '#5b21b6', glow: 'rgba(139, 92, 246, 0.6)' },
+                { light: '#dbeafe', mid: '#60a5fa', dark: '#1d4ed8', glow: 'rgba(96, 165, 250, 0.6)' },
+                { light: '#fdf2f8', mid: '#f472b6', dark: '#be185d', glow: 'rgba(244, 114, 182, 0.6)' }
+            ];
+            const positions = [12, 32, 50, 68, 88];
+            const delays = [0, 0.14, 0.28, 0.18, 0.08];
+
+            positions.forEach((x, i) => {
+                const p = palettes[i % palettes.length];
+                const tulip = document.createElement('div');
+                tulip.className = 'tulip';
+                tulip.style.setProperty('--x', x + '%');
+                tulip.style.setProperty('--delay', delays[i] + 's');
+                tulip.style.setProperty('--p-light', p.light);
+                tulip.style.setProperty('--p-mid', p.mid);
+                tulip.style.setProperty('--p-dark', p.dark);
+                tulip.style.setProperty('--glow', p.glow);
+
+                const stem = document.createElement('div');
+                stem.className = 'tulip-stem';
+                const leafLeft = document.createElement('div');
+                leafLeft.className = 'tulip-leaf';
+                const leafRight = document.createElement('div');
+                leafRight.className = 'tulip-leaf right';
+                const bloom = document.createElement('div');
+                bloom.className = 'tulip-bloom';
+
+                for (let j = 0; j < 5; j++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'tulip-petal';
+                    bloom.appendChild(petal);
+                }
+
+                tulip.appendChild(stem);
+                tulip.appendChild(leafLeft);
+                tulip.appendChild(leafRight);
+                tulip.appendChild(bloom);
+                stage.appendChild(tulip);
+            });
+
+            for (let i = 0; i < 14; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'tulip-sparkle';
+                sparkle.style.setProperty('--sx', (8 + Math.random() * 84) + '%');
+                sparkle.style.setProperty('--sy', (20 + Math.random() * 60) + '%');
+                sparkle.style.setProperty('--sd', (Math.random() * 2.4) + 's');
+                stage.appendChild(sparkle);
+            }
+
+            const caption = document.createElement('a');
+            caption.className = 'tulip-caption';
+            caption.href = 'https://digibouquet.vercel.app/bouquet/cdf5a2c3-5a06-423b-8fc3-65ddb48c83b3';
+            caption.target = '_blank';
+            caption.textContent = 'A little bloom for you, mahal 🌷';
+            stage.appendChild(caption);
+
+            popup.appendChild(stage);
+            document.body.appendChild(popup);
+
+            const closePopup = () => {
+                if (!popup.parentNode || popup.classList.contains('closing')) return;
+                popup.classList.add('closing');
+                setTimeout(() => popup.remove(), 500);
+            };
+
+            popup.addEventListener('click', closePopup);
+            setTimeout(closePopup, 6000);
+        }
+
         function openPaper(letterId, sealId) {
             document.getElementById(sealId).style.display = 'none';
             document.getElementById(letterId).style.display = 'block';
+            showTulipBouquet(letterId);
         }
 
         function initApp() {
